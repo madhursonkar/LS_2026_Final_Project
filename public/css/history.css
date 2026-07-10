@@ -1,0 +1,306 @@
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Inter", sans-serif;
+}
+
+.main-box {
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(255,255,255,.12),
+      transparent 45%
+    ),
+    var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  width: 80%;
+  height: 80%;
+}
+
+.header {
+  height: 11%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: var(--text-color);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+
+  background: var(--card-border);
+
+  border-bottom: 1px solid var(--card-border);
+}
+
+#transactions-list {
+  height: 89%;
+  overflow-y: auto;
+}
+
+#transactions-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+#transactions-list::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+}
+
+.transaction-row {
+  min-height: 90px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 18px 28px;
+
+  color: var(--secondary-text);
+
+  border-bottom: 1px solid var(--card-border);
+
+  transition: 0.25s;
+}
+
+.transaction-row:hover {
+  background: rgba(128, 128, 128, 0.08);
+}
+
+.transaction-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.transaction-name {
+  color: var(--text-color);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.transaction-info {
+  color: var(--secondary-text);
+  font-size: 14px;
+}
+
+.transaction-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.transaction-income {
+  color: #63f3b0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.transaction-expense {
+  color: #ff7b7b;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.delete-btn {
+  width: 90px;
+  height: 38px;
+
+  border: none;
+
+  cursor: pointer;
+
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+
+  background: #b83a3a;
+
+  transition: 0.25s;
+}
+
+.delete-btn:hover {
+  background: #a12f2f;
+}
+
+.delete-btn:active {
+  opacity: 0.85;
+}
+
+.empty-history {
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: var(--secondary-text);
+  font-size: 22px;
+}
+
+#confirm-overlay {
+  position: fixed;
+  inset: 0;
+
+  display: none;
+
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.45);
+
+  backdrop-filter: blur(6px);
+
+  z-index: 999;
+}
+
+#confirm-overlay.show {
+  display: flex;
+}
+
+#confirm-box {
+  width: 380px;
+
+  padding: 28px;
+
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(255,255,255,.12),
+      transparent 45%
+    ),
+    var(--card-bg);
+
+  border: 1px solid var(--card-border);
+
+  color: var(--text-color);
+}
+
+#confirm-box h2 {
+  margin-bottom: 14px;
+  font-size: 28px;
+}
+
+#confirm-box p {
+  color: var(--secondary-text);
+  line-height: 1.5;
+}
+
+.confirm-buttons {
+  margin-top: 28px;
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 14px;
+}
+
+#cancel-btn,
+#confirm-btn {
+  width: 100px;
+  height: 42px;
+
+  border: none;
+
+  cursor: pointer;
+
+  color: white;
+
+  font-size: 15px;
+
+  transition: 0.25s;
+}
+
+#cancel-btn {
+  background: var(--secondary-text);
+}
+
+#cancel-btn:hover {
+  filter: brightness(1.15);
+}
+
+#confirm-btn {
+  background: #d84b4b;
+}
+
+#confirm-btn:hover {
+  background: #be3d3d;
+}
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media (max-width: 1200px) {
+  .main-box {
+    width: 90%;
+    height: 88%;
+  }
+}
+
+@media (max-width: 900px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    padding: 24px 0;
+  }
+
+  .main-box {
+    width: 94%;
+    height: auto;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header {
+    font-size: 26px;
+  }
+
+  #transactions-list {
+    height: auto;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .transaction-row {
+    padding: 16px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    font-size: 22px;
+  }
+
+  .transaction-row {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+
+  .transaction-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .transaction-name {
+    font-size: 17px;
+  }
+
+  #confirm-box {
+    width: 90%;
+    padding: 22px;
+  }
+}

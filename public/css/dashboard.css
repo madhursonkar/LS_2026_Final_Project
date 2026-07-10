@@ -1,0 +1,401 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: "Inter", sans-serif;
+}
+
+.big-box {
+  width: 85%;
+  height: 85%;
+  display: flex;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(255,255,255,.12),
+      transparent 45%
+    ),
+    var(--card-bg);
+
+  border: 1px solid var(--card-border);
+
+  box-shadow: var(--card-shadow);
+}
+
+.stats {
+  width: 55%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.up {
+  width: 100%;
+  height: 45%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.down {
+  width: 100%;
+  height: 55%;
+  display: flex;
+  align-items: center;
+}
+
+.balance,
+.income,
+.expenses,
+.transactions {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  transition: all 0.4s ease;
+}
+
+.balance,
+.income,
+.expenses {
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(255,255,255,.16),
+      transparent 42%
+    ),
+    var(--card-bg);
+
+  border: 1px solid var(--card-border);
+}
+
+.balance:hover,
+.income:hover,
+.expenses:hover,
+.transactions:hover {
+  border-color: var(--accent-color);
+
+  box-shadow:
+    0 7px 13px rgba(0, 0, 0, 0.25);
+}
+
+.balance {
+  width: 87%;
+  height: 80%;
+  padding: 10px;
+  margin-left: 30px;
+}
+
+.income {
+  width: 40%;
+  height: 80%;
+  padding: 10px;
+  margin-left: 65px;
+}
+
+.expenses {
+  width: 40%;
+  height: 80%;
+  padding: 10px;
+  margin-left: 45px;
+}
+
+#balance-text,
+#income-text,
+#expense-text {
+  height: 40%;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+
+  color: var(--text-color);
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+#balance-text {
+  font-size: 38px;
+}
+
+#income-text,
+#expense-text {
+  font-size: 34px;
+}
+
+#balance-score,
+#income-score,
+#expense-score {
+  height: 60%;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+
+  font-size: 50px;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+
+#balance-score {
+  color: var(--text-color);
+}
+
+#income-score {
+  color: #63f3b0;
+}
+
+#expense-score {
+  color: #ff7b7b;
+}
+
+.trans {
+  width: 45%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.transactions {
+  width: 80%;
+  height: 90%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  background:
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(255,255,255,.12),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 30% 15%,
+      rgba(255,255,255,.12),
+      transparent 45%
+    ),
+    var(--card-bg);
+
+  border: 1px solid var(--card-border);
+}
+
+.head {
+  height: 11%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: var(--text-color);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+
+  background: var(--card-border);
+
+  border-bottom: 1px solid var(--card-border);
+}
+
+.transaction-row {
+  height: 37%;
+  display: flex;
+  color: var(--secondary-text);
+  padding: 16px 22px;
+  align-items: center;
+  transition: background 0.25s;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.transaction-row:hover {
+  background: rgba(128, 128, 128, 0.08);
+}
+
+.transaction-name {
+  font-size: 18px;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.transaction-date {
+  color: var(--secondary-text);
+  font-size: 14px;
+}
+
+.transaction-income {
+  color: #63f3b0;
+  font-weight: 600;
+}
+
+.transaction-expense {
+  color: #ff7b7b;
+  font-weight: 600;
+}
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media (max-width: 1200px) {
+  .big-box {
+    width: 92%;
+    height: 90%;
+  }
+
+  #balance-text {
+    font-size: 32px;
+  }
+
+  #income-text,
+  #expense-text {
+    font-size: 26px;
+  }
+
+  #balance-score,
+  #income-score,
+  #expense-score {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+    padding: 24px 0;
+  }
+
+  .big-box {
+    width: 94%;
+    height: auto;
+    flex-direction: column;
+  }
+
+  .stats,
+  .trans {
+    width: 100%;
+  }
+
+  .up {
+    height: auto;
+    padding: 24px 0 12px;
+  }
+
+  .down {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 0 0 24px;
+  }
+
+  .balance {
+    width: 90%;
+    height: auto;
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .income,
+  .expenses {
+    width: 44%;
+    height: auto;
+    margin-left: 0;
+    padding: 16px;
+  }
+
+  .income {
+    margin-left: 3%;
+  }
+
+  .expenses {
+    margin-left: 0;
+  }
+
+  #balance-text,
+  #income-text,
+  #expense-text {
+    height: auto;
+    padding: 0 10px;
+    margin-bottom: 6px;
+  }
+
+  #balance-score,
+  #income-score,
+  #expense-score {
+    height: auto;
+    padding: 0 10px;
+  }
+
+  .trans {
+    height: auto;
+    padding: 0 0 24px;
+  }
+
+  .transactions {
+    width: 90%;
+    height: auto;
+  }
+
+  .transaction-row {
+    height: auto;
+    padding: 14px 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .down {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .balance,
+  .income,
+  .expenses {
+    width: 92%;
+    margin-left: 0 !important;
+  }
+
+  #balance-text {
+    font-size: 26px;
+  }
+
+  #income-text,
+  #expense-text {
+    font-size: 22px;
+  }
+
+  #balance-score {
+    font-size: 32px;
+  }
+
+  #income-score,
+  #expense-score {
+    font-size: 30px;
+  }
+
+  .transactions {
+    width: 94%;
+  }
+
+  .head {
+    font-size: 24px;
+  }
+
+  .transaction-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .transaction-name {
+    font-size: 16px;
+  }
+}

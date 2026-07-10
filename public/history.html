@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>History</title>
+
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/history.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <script src="js/theme-init.js"></script>
+    <div class="main-box">
+      <div class="header">Transactions History</div>
+
+      <div id="transactions-list"></div>
+    </div>
+
+    <div id="confirm-overlay">
+      <div id="confirm-box">
+
+        <h2>Delete Transaction</h2>
+
+        <p>Are you sure you want to delete this transaction?</p>
+
+        <div class="confirm-buttons">
+          <button id="cancel-btn">Cancel</button>
+          <button id="confirm-btn">Delete</button>
+        </div>
+
+      </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/history.js"></script>
+  </body>
+</html>

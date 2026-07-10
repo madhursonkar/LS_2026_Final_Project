@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Transaction</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/add-transaction.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <script src="js/theme-init.js"></script>
+    <div class="main-box">
+      <div class="header">
+        <div id="company-name">Financz</div>
+        <div class="features">
+          <a href="history.html" class="tools">History</a>
+        </div>
+        <div class="features">
+          <a href="report.html" class="tools">Reports</a>
+        </div>
+        <div class="features">
+          <a href="assistant.html" class="tools">AI Assistant</a>
+        </div>
+        <div class="features">
+          <a href="settings.html" class="tools">Settings</a>
+        </div>
+        <div class="dash">
+          <a href="dashboard.html" class="btnOD">Open Dashboard</a>
+        </div>
+      </div>
+      <div class="main-body">
+        <div class="body-form">
+          <div class="form-card">
+            <div class="field">
+              <label for="description">Description</label>
+              <input
+                type="text"
+                id="description"
+                placeholder="e.g. Grocery Shopping"
+              />
+            </div>
+            <div class="field">
+              <label for="amount">Amount</label>
+              <input type="number" id="amount" placeholder="e.g. 2500" />
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <input type="text" id="category" placeholder="e.g. Food" />
+            </div>
+            <div class="row">
+              <div class="field half">
+                <label for="type">Type</label>
+                <select id="type">
+                  <option value="">Select Type</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+              </div>
+
+              <div class="field half">
+                <label for="date">Date</label>
+                <input id="date" type="date" />
+              </div>
+            </div>
+
+            <button id="add-btn">Add Transaction</button>
+          </div>
+        </div>
+
+        <div class="body-image">
+          <img src="back2.jpg" id="banner" />
+        </div>
+      </div>
+    </div>
+    <script src="js/storage.js"></script>
+    <script src="js/add-transaction.js"></script>
+    <div id="toast"></div>
+  </body>
+</html>

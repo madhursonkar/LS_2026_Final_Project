@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Settings | Financz</title>
+
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/settings.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <script src="js/theme-init.js"></script>
+    <div class="settings-container">
+      <div class="settings-header">
+        <h1>Settings</h1>
+
+        <p>Customize your finance dashboard.</p>
+      </div>
+
+      <div class="settings-content">
+        <!-- ================= Budget ================= -->
+
+        <div class="settings-card">
+          <div class="card-header">
+            <div class="card-icon">💰</div>
+
+            <div class="card-title">
+              <h2>Monthly Budget Goal</h2>
+
+              <p>Set your monthly spending limit.</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="budget-input-group">
+              <span class="currency-symbol">₹</span>
+
+              <input
+                type="number"
+                id="budget-input"
+                placeholder="Enter monthly budget"
+              />
+
+              <button id="save-budget-btn">Save</button>
+            </div>
+
+            <div class="current-budget">
+              Current Budget :
+
+              <span id="current-budget-value"> Not Set </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= Appearance ================= -->
+
+        <div class="settings-card">
+          <div class="card-header">
+            <div class="card-icon">🌙</div>
+
+            <div class="card-title">
+              <h2>Appearance</h2>
+
+              <p>Choose your preferred theme.</p>
+            </div>
+          </div>
+
+          <div class="card-body appearance-body">
+            <div class="theme-labels">
+              <span>☀️</span>
+
+              <label class="theme-switch">
+                <input type="checkbox" id="theme-toggle" />
+
+                <span class="slider"></span>
+              </label>
+
+              <span>🌙</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= Reset ================= -->
+
+        <div class="settings-card">
+          <div class="card-header">
+            <div class="card-icon">⚠</div>
+
+            <div class="card-title">
+              <h2>Reset Data</h2>
+
+              <p>Delete all saved transactions and budget.</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <button id="reset-data-btn">Reset Everything</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-footer">
+        <button
+          class="back-button"
+          onclick="window.location.href = 'index.html'"
+        >
+          ← Back to Main Page
+        </button>
+      </div>
+    </div>
+    <!-- ================= CUSTOM MODAL ================= -->
+
+<div id="modal-overlay">
+
+    <div id="custom-modal">
+
+        <div id="modal-icon"></div>
+
+        <div id="modal-title"></div>
+
+        <div id="modal-message"></div>
+
+        <div id="modal-buttons"></div>
+
+    </div>
+
+</div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/settings.js"></script>
+  </body>
+</html>

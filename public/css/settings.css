@@ -1,0 +1,494 @@
+/* ===========================
+   RESET
+=========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+body {
+  min-height: 100vh;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Inter", sans-serif;
+  transition: background .35s ease, color .35s ease;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+/* ===========================
+   CONTAINER
+=========================== */
+
+.settings-container {
+
+  width: 78%;
+  height: 88%;
+
+  display: flex;
+  flex-direction: column;
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.settings-header {
+
+  text-align: center;
+
+  margin-bottom: 18px;
+
+}
+
+.settings-header h1{
+
+  font-size: 2.1rem;
+  font-weight: 700;
+
+  margin-bottom: 4px;
+
+}
+
+.settings-header p{
+
+  color: var(--secondary-text);
+  font-size: .95rem;
+
+}
+
+/* ===========================
+   CONTENT
+=========================== */
+
+.settings-content{
+
+  flex:1;
+
+  display:flex;
+  flex-direction:column;
+
+  gap:16px;
+
+}
+
+/* ===========================
+   CARDS
+=========================== */
+
+.settings-card{
+
+  flex:1;
+
+  background:
+      radial-gradient(
+        circle at 10% 10%,
+        rgba(255,255,255,.12),
+        transparent 45%
+      ),
+      var(--card-bg);
+
+  border:1px solid var(--card-border);
+
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+
+  padding:18px 24px;
+
+  transition:.35s;
+
+  box-shadow:var(--card-shadow);
+
+}
+
+.settings-card:hover{
+
+  border-color:rgba(255,255,255,.12);
+
+  box-shadow:
+      0 8px 18px rgba(0,0,0,.25);
+
+}
+
+.card-header{
+
+  display:flex;
+  align-items:center;
+
+}
+
+.card-icon{
+
+  width:48px;
+  height:48px;
+
+  border-radius:12px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:var(--icon-bg);
+
+  font-size:1.25rem;
+
+  margin-right:18px;
+
+  flex-shrink:0;
+
+}
+
+.card-title{
+
+  flex:1;
+
+}
+
+.card-title h2{
+
+  font-size:1.2rem;
+  margin-bottom:3px;
+
+}
+
+.card-title p{
+
+  font-size:.88rem;
+
+  color:var(--secondary-text);
+
+}
+
+.card-body{
+
+  margin-top:16px;
+
+}
+
+/* ===========================
+   BUDGET
+=========================== */
+
+.budget-input-group{
+
+  display:flex;
+  align-items:center;
+
+  gap:12px;
+
+}
+
+.currency-symbol{
+
+  font-size:1.4rem;
+  font-weight:600;
+
+}
+
+#budget-input{
+
+  flex:1;
+
+  height:42px;
+
+  background:var(--input-bg);
+
+  border:1px solid var(--input-border);
+
+  color:var(--text-color);
+
+  padding:0 16px;
+
+  outline:none;
+
+  font-size:.95rem;
+
+}
+
+#budget-input:focus{
+
+  border-color:var(--accent-color);
+
+}
+
+#budget-input::placeholder{
+
+  color:var(--secondary-text);
+
+}
+
+/* Remove Number Spinner */
+
+#budget-input::-webkit-inner-spin-button,
+#budget-input::-webkit-outer-spin-button{
+
+    -webkit-appearance:none;
+    margin:0;
+
+}
+
+#budget-input{
+
+    appearance:textfield;
+    -moz-appearance:textfield;
+
+}
+
+#save-budget-btn{
+
+  width:110px;
+  height:42px;
+
+  border:none;
+
+  background:var(--accent-color);
+
+  color:white;
+
+  cursor:pointer;
+
+  font-weight:600;
+
+  transition:.3s;
+
+}
+
+#save-budget-btn:hover{
+
+  filter:brightness(1.06);
+
+}
+
+.current-budget{
+
+  margin-top:14px;
+
+  color:var(--secondary-text);
+
+  font-size:.92rem;
+
+}
+
+#current-budget-value{
+
+  color:var(--accent-color);
+
+  font-weight:600;
+
+}
+
+/* ===========================
+   APPEARANCE
+=========================== */
+
+.appearance-body{
+
+  display:flex;
+  justify-content:center;
+
+}
+
+.theme-labels{
+
+  display:flex;
+  align-items:center;
+
+  gap:18px;
+
+}
+
+.theme-labels span{
+
+  font-size:.95rem;
+
+}
+
+.theme-switch{
+
+  width:68px;
+  height:34px;
+
+  position:relative;
+
+}
+
+.theme-switch input{
+
+  display:none;
+
+}
+
+.slider{
+
+  position:absolute;
+  inset:0;
+
+  background:var(--toggle-bg);
+
+  cursor:pointer;
+
+  transition:.35s;
+
+  border-radius:50px;
+
+}
+
+.slider::before{
+
+  content:"";
+
+  position:absolute;
+
+  width:26px;
+  height:26px;
+
+  top:4px;
+  left:4px;
+
+  background:white;
+
+  border-radius:50%;
+
+  transition:.35s;
+
+}
+
+.theme-switch input:checked + .slider{
+
+  background:var(--accent-color);
+
+}
+
+.theme-switch input:checked + .slider::before{
+
+  transform:translateX(34px);
+
+}
+
+/* ===========================
+   DANGER
+=========================== */
+
+#reset-data-btn{
+
+  width:100%;
+
+  height:42px;
+
+  border:none;
+
+  background:#dc2626;
+
+  color:white;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:.3s;
+
+}
+
+#reset-data-btn:hover{
+
+  background:#ef4444;
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+.settings-footer{
+
+  display:flex;
+  justify-content:center;
+
+  margin-top:16px;
+
+}
+
+.back-button{
+
+  width:220px;
+  height:42px;
+
+  background:transparent;
+
+  color:var(--accent-color);
+
+  border:1px solid var(--accent-color);
+
+  cursor:pointer;
+
+  transition:.3s;
+
+}
+
+.back-button:hover{
+
+  background:var(--accent-color);
+
+  color:white;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:900px){
+
+  body{
+
+    overflow:auto;
+
+  }
+
+  .settings-container{
+
+    width:92%;
+    height:auto;
+
+    padding:25px 0;
+
+  }
+
+  .settings-content{
+
+    gap:20px;
+
+  }
+
+  .budget-input-group{
+
+    flex-direction:column;
+
+    align-items:stretch;
+
+  }
+
+  .currency-symbol{
+
+    display:none;
+
+  }
+
+  #save-budget-btn{
+
+    width:100%;
+
+  }
+
+}

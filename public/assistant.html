@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Assistant</title>
+
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/assistant.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+<script src="js/theme-init.js"></script>
+
+<div class="big-box">
+
+    <div class="assistant-card">
+
+        <div class="assistant-header">
+
+            <div class="assistant-icon">
+                🤖
+            </div>
+
+            <div class="assistant-title">
+
+                <h1>AI Financial Assistant</h1>
+
+                <p>
+                    Ask questions about your expenses,
+                    savings, budget and investments.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="quick-prompts">
+
+            <button class="prompt-card">
+                Analyze my spending
+            </button>
+
+            <button class="prompt-card">
+                Create a monthly budget
+            </button>
+
+            <button class="prompt-card">
+                Give me saving tips
+            </button>
+
+            <button class="prompt-card">
+                Investment advice
+            </button>
+
+        </div>
+
+
+        <div class="chat-box" id="chat-box">
+
+            <div class="message ai">
+
+                <div class="bubble">
+
+                    Hello 👋
+
+                    <br><br>
+
+                    I'm your personal finance assistant.
+
+                    <br><br>
+
+                    Ask me anything about your transactions,
+                    budgeting, expenses or savings.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="prompt-input"
+                placeholder="Type your finance question...">
+
+            <button id="send-btn">
+
+                Send
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div id="modal-overlay">
+
+    <div id="custom-modal">
+
+        <div id="modal-icon"></div>
+
+        <div id="modal-title"></div>
+
+        <div id="modal-message"></div>
+
+        <div id="modal-buttons"></div>
+
+    </div>
+
+</div>
+<script src="js/storage.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/assistant.js"></script>
+
+</body>
+</html>

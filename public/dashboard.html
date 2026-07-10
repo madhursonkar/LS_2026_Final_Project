@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <script src="js/theme-init.js"></script>
+    <div class="big-box">
+      <div class="stats">
+        <div class="up">
+          <div class="balance">
+            <div id="balance-text">Total Balance</div>
+            <div id="balance-score"></div>
+          </div>
+        </div>
+        <div class="down">
+          <div class="income">
+            <div id="income-text">Total Income</div>
+            <div id="income-score"></div>
+          </div>
+          <div class="expenses">
+            <div id="expense-text">Expenses</div>
+            <div id="expense-score"></div>
+          </div>
+        </div>
+      </div>
+      <div class="trans">
+        <div class="transactions">
+          <div class="head">Recent Transactions</div>
+          <div id="recent-trans"></div>
+        </div>
+      </div>
+    </div>
+    <script src="js/storage.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>
